@@ -1,0 +1,183 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{xcolor}
+\pagecolor{black}
+\color{white}
+\usepackage{parskip}
+\setlength{\parindent}{0pt}
+
+\providecommand{\tb}{\textbackslash}
+\newcommand{\0}{{$|0\rangle$}}
+\newcommand{\1}{{$|1\rangle$}}
+
+\begin{document}
+
+\textbf{Quantum Chemistry Notes}
+
+---
+
+\textbf{MM Quiz: Free Particles and Multi-particle Systems}
+
+Hamiltonian is the sum of kinetic and potential energy operators:
+\[
+\hat{H} = \hat{T} + \hat{V}
+\]
+For a free particle ($V=0$):
+\[
+\hat{H} = -\frac{\hbar^2}{2M} \frac{d^2}{dx^2}
+\]
+Energy for non-interacting particles:
+\[
+E = E_{P1} + E_{P2}
+\]
+Wavefunction:
+\[
+\Psi = \psi_1 \psi_2
+\]
+Single particle eigenfunctions:
+\[
+\psi_1 = \sqrt{\frac{2}{L}} \sin \frac{n \pi x_1}{L}, \quad \psi_2 = \sqrt{\frac{2}{L}} \sin \frac{n \pi x_2}{L}
+\]
+---
+Hamiltonian for two non-interacting particles:
+
+\[
+\hat{H} = \hat{H}_1 + \hat{H}_2, \quad \Psi = \psi_1 \psi_2
+\]
+Applying the Hamiltonian:
+\[
+\hat{H} \Psi = E \Psi \implies (\hat{H}_1 + \hat{H}_2)(\psi_1 \psi_2) = E \psi_1 \psi_2
+\]
+This expands as:
+\[
+\psi_2 \hat{H}_1 \psi_1 + \psi_1 \hat{H}_2 \psi_2 = E \psi_1 \psi_2
+\]
+If there is interaction:
+\[
+\hat{H} = \hat{H}_1 + \hat{H}_2 + \hat{H}_{12}
+\]
+and
+\[
+\hat{H} \Psi = E \Psi
+\]
+---
+For a two-dimensional wavefunction for a particle in a box:
+
+\[
+\Psi(x,y) = \sqrt{\frac{2}{L}} \sin \left(\frac{n_x \pi x}{L}\right) \cdot \sqrt{\frac{2}{L}} \sin \left(\frac{n_y \pi y}{L}\right) = \Psi(x) \Psi(y)
+\]
+Corresponding energies:
+\[
+E = E_x + E_y = \frac{\hbar^2}{8 m L^2} (n_x^2 + n_y^2)
+\]
+Degeneracies occur for different combinations such as:
+\[
+(n_x,n_y) = (1,2) \quad \text{and} \quad (2,1)
+\]
+States:
+\[
+\Psi_{12}, \quad \Psi_{21}
+\]
+---
+\textbf{Time-dependent and Time-independent Schrödinger Equations}
+Time-dependent wavefunction:
+
+\[
+\Psi(x,t) = f(t) \cdot \Psi(x) = e^{-i E t / \hbar} \cdot \Psi(x)
+\]
+The time-independent equation is $\hat{H}\Psi = E\Psi$.
+$\hat{H} = \hat{K} + \hat{V}$.
+$\hat{V} = 0, \quad \hat{K} = \frac{\hat{p}^2}{2m} = -\frac{\hbar^2}{2m} \frac{d^2}{dx^2}, \quad \hat{p} = -i\hbar \frac{d}{dx}$
+$E \Psi(x) = -\frac{\hbar^2}{2m} \frac{d^2}{dx^2} \Psi(x)$
+Assuming a trial solution $\Psi(x) = e^{s x}$, we get
+$C \frac{d^2}{dx^2} e^{s x} = E e^{s x} \implies C s^2 e^{s x} = E e^{s x} \implies (C s^2 - E) e^{s x} = 0$
+where $C = -\frac{\hbar^2}{2m}$.
+---
+\textbf{Operator Eigenvalue Definition}
+An eigenfunction of an operator $\hat{A}$ is one that changes only by a constant factor $c$ upon application of the operator:
+
+\[
+\hat{A} f(x) = c f(x)
+\]
+---
+\textbf{Normalization}
+Normalize so that total probability is 1:
+
+\[
+\int_0^L \Psi^*(x) \Psi(x) \, dx = 1
+\]
+For eigenfunctions:
+\[
+\int_0^L \left(N \sin \frac{n \pi x}{L}\right)^* \left(N \sin \frac{n \pi x}{L}\right) dx = 1
+\quad \implies \quad \int_0^L N^2 \sin^2 \frac{n \pi x}{L} \, dx = 1
+\]
+Boundary conditions:
+\[
+\Psi(x) = 0, \text{ when} \quad x \leq 0 \quad \text{and} \quad x \geq L
+\]
+Eigenfunction:
+\[
+\Psi(x) = N \sin \frac{n \pi x}{L}, \quad n = 1, 2, 3, \ldots
+\]
+where $n$ is the principal quantum number and $N$ is the normalization constant.
+---
+\textbf{Particles in Infinite Wells}
+For a system that can be modelled as an infinite potential well, we consider the length of the well to be $L$, with the potential energy in the well being $0$. The resulting differential equation is
+$-\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2}\psi(x) - E\psi(x)=0$.
+The eigenfunctions are $\psi = \sqrt{\frac{2}{L}}\sin(\frac{n\pi x}{L})$ for $0 \le x \le L$ and $\psi=0$ elsewhere.
+eigen-energies for a 1D box are $E_n = \frac{n^2h^2}{8mL^2}$. For a 3D box, the energy is the sum of the energies in each dimension, $E_{3D} = E_x + E_y + E_z$. The wavefunction for a 3D box is $\psi(x, y, z) = (\frac{8}{abc})^{1/2}\sin(\frac{n\pi x}{a})\sin(\frac{n\pi y}{b})\sin(\frac{n\pi z}{c})$.
+---
+\textbf{Hamiltonian and Operators}
+The Hamiltonian of a multi-electron atom is given by the sum of three terms: the kinetic energy of the electrons, the potential energy of the nucleus-electron interaction, and the potential energy of the electron-electron interaction.
+$$ \hat{H} = (\hat{K}_e) + \hat{V}_{n-e} + \hat{V}_{e-e} $$
+Hartree units, where $\hbar=1$ and $m_e=1$, the kinetic energy term for one electron is $-\frac{1}{2}\nabla^2$. The kinetic energy term for $n$ electrons is $\sum_{i=1}^n -\frac{1}{2}\nabla_i^2$. The term for nucleus-electron interaction potential for one electron is $\frac{-Z}{r_i}$, where $Z$ is the atomic number. The total term for this interaction for all electrons is $\sum_{i=1}^n \frac{-Z}{r_i}$. The potential energy of the electron-electron interaction for a pair of electrons is $V = \frac{1}{r_{12}}$ in Hartree units. For $n$ electrons, this term is $\sum_{i=1}^{n-1}\sum_{j=i+1}^n \frac{1}{r_{ij}}$.
+---
+\textbf{Hermitian Operators}
+A Hermitian operator has real eigenvalues and its eigenfunctions form a complete set.
+textbf{Theorems about Hermitian Operators}
+\begin{enumerate}
+\item The eigenvalues of a Hermitian operator are real numbers. This is shown by the relationship $\langle m|\hat{A}|m\rangle = \langle m|\hat{A}|m\rangle^*$.
+\item Eigenfunctions of a Hermitian operator that correspond to different eigenvalues are orthogonal (non-degenerate case).
+\end{enumerate}
+																							
+\textbf{Approximation Methods}
+To find approximate solutions to many-body problems, we can use approximation methods.
+textbf{Variation Theorem}
+The variation theorem provides an upper bound to the ground state energy. For any well-behaved trial function $\phi_{trial}$ that satisfies the boundary conditions of the system, the expectation value of the energy will be greater than or equal to the ground state energy.
+$$ E_{trial} = \frac{\int\phi^*_{trial}\hat{H}\phi_{trial}d\tau}{\int\phi^*_{trial}\phi_{trial}d\tau} \ge E_{ground} $$
+The expectation energy of the trial function approaches the ground state energy much faster than the trial function itself approaches the ground state wavefunction.
+\textbf{Perturbation Method}
+perturbation method is an approximation of the eigenfunctions and eigenvalues of a Hamiltonian of a system. An unperturbed system with a known Hamiltonian ($\hat{H}^0$) is used to approximate the Hamiltonian of the perturbed system ($\hat{H}^p$) by adding a small perturbing term ($\lambda \hat{H}'$).
+$$ \hat{H}^p = \hat{H}^0 + \lambda \hat{H}' $$
+method differs depending on whether the energy levels are degenerate or non-degenerate.
+---
+\textbf{Multi-electron Systems}
+\textbf{Indistinguishability and Antisymmetry}
+you change the labels of the electrons, the overall probability density should not change. This implies that the state function must remain symmetric or antisymmetric under the operation of changing the labels of the electrons. The antisymmetric form for two electrons in 1s and 2s orbitals is $\psi_{as} = \frac{1}{\sqrt{2}}(1S(1)2S(2) - 1S(2)2S(1))$. The wavefunction must be antisymmetric with respect to the interchange of any two electrons, which is Pauli's Rule. This means that the wavefunction $1S(1)\cdot 2S(2)$ is forbidden for the system.
+\textbf{Slater Determinant}
+Slater determinant is a method used to obtain an antisymmetric wavefunction for a multi-electron system. It is a function of the coordinates of each electron, and it is a determinant of a matrix. For a system with electrons $e_1, e_2, e_3$, a Slater determinant would look like:
+$$ \frac{1}{\sqrt{N!}}
+\begin{vmatrix}
+1S(1)\alpha(1) & 1S(2)\alpha(2) & 1S(3)\alpha(3) \\
+1S(1)\beta(1) & 1S(2)\beta(2) & 1S(3)\beta(3) \\
+2S(1)\alpha(1) & 2S(2)\alpha(2) & 2S(3)\alpha(3)
+\end{vmatrix} $$
+\textbf{Helium Atom Example}
+'s consider a helium atom with two electrons. The Hamiltonian includes terms for the kinetic energy of the two electrons, the nucleus-electron interaction, and the inter-electron repulsion term, $\frac{1}{r_{12}}$. If we ignore the inter-electron repulsion, the energy of the system will be a simple addition of one-electron energies. The ground state wavefunction, ignoring this term, can be written as a product of two 1s wavefunctions: $\psi(e_1^-, e_2^-) = 1S(e_1^-)1S(e_2^-)$.
+---
+\textbf{Miscellaneous Notes}
+\textbf{Spherical Coordinates}
+infinitesimal volume element in spherical coordinates is $r^2\sin\theta\ dr\ d\theta\ d\phi$. The ranges for these coordinates are:
+begin{enumerate}
+\begin{enumerate}
+\item $0 \le r \le \infty$.
+\item $0 \le \theta \le \pi$.
+\item $0 \le \phi \le 2\pi$.
+\end{enumerate}
+\textbf{Linear Homogeneous Equations}
+solve a differential equation of the form $a\frac{d^2y(x)}{dx^2} + b\frac{dy(x)}{dx} + cy(x) = 0$, one can use the auxiliary equation method by setting $y(x) = e^{\lambda x}$. This method works for linear homogeneous differential equations.
+\end{document}

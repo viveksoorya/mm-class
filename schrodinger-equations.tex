@@ -1,0 +1,49 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{amsfonts}
+\usepackage[normalem]{ulem}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{listings}
+\usepackage{parskip}
+\usepackage{physics}
+\usepackage{xcolor}
+\pagecolor{black}
+\color{white}% set the default colour to white
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{System} & \textbf{Kinetic Energy Term} & \textbf{Potential Energy Term} \\
+\hline
+1d box	& $T_1(x) = \frac{-\hbar}{2m} \cdot \laplacian$	 \rule{0pt}{20pt} 	& $V = 0 $ \\
+3d box 	& $T_2(x) = \frac{-\hbar}{2m} \cdot \laplacian$  	\rule{0pt}{20pt} 	& $V = 0$ \\
+ring   	& $T_3(x) = $ \rule{0pt}{20pt}							& $V$ \\
+sphere 	& $T_4(x) = $ \rule{0pt}{20pt}							& $V$ \\
+oscillator& $T_4(x) = $ \rule{0pt}{20pt}						& $V$ \\
+\hline
+\end{tabular}
+
+$ \frac{-\hbar}{i} \pdv{}{x} \Psi(x,t) = (\frac{-\hbar}{2m} \cdot \pdv{^2}{x^2}+ V(x,t))  \Psi(x,t)$	
+
+
+\section{exercises}
+\begin{enumerate}
+	\item The kinetic term in the cartesian quantum (particles in 1d and 3d boxes) hamiltonian comes from the classical kinetic term $\frac{p^2}{2m}$ 
+	\item $	\hat{p} = -i\hbar \nabla	$
+	\item Planck's constant is the fundamental unit of action
+	\item Isnt this cool! "action is a scalar quantity that describes how the balance of kinetic and potential energy of a system changes with trajectory"
+	\item You know, $E_n = \frac{n^2 h^2}{8 m L^2}$ and the kinetic energy operator $\equiv  \frac{-\hbar}{2m} \cdot \laplacian$	are the same, up to context
+\end{enumerate}
+
+\subsection{thinking}
+\begin{enumerate}
+	\item 
+\end{enumerate}
+\end{document}
